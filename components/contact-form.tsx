@@ -1,7 +1,14 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
-import { CheckCircle2, Loader2 } from 'lucide-react';
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type FormEvent,
+  type KeyboardEvent,
+} from 'react';
+import { Check, CheckCircle2, ChevronDown, Loader2 } from 'lucide-react';
 import { toIntlPhone } from '@/lib/horbit-client';
 import { site } from '@/lib/site';
 
@@ -128,15 +135,7 @@ export default function ContactForm() {
 
       <Section n={2} title="Your enquiry" lead="Tell us what you want to build or fix.">
         <div className="grid gap-5 sm:grid-cols-2">
-          <Label text="Topic">
-            <select name="topic" defaultValue="general" className={field}>
-              {topics.map(([v, l]) => (
-                <option key={v} value={v}>
-                  {l}
-                </option>
-              ))}
-            </select>
-          </Label>
+          <Combobox label="Topic" name="topic" options={topics} defaultValue="general" />
           <Label text="Subject">
             <input name="subject" required placeholder="A short summary" className={field} />
           </Label>
@@ -183,6 +182,121 @@ export default function ContactForm() {
         </p>
       </div>
     </form>
+  );
+}
+
+function Combobox({
+  label,
+  name,
+  options,
+  defaultValue,
+}: {
+  label: string;
+  name: string;
+  options: readonly (readonly [string, string])[];
+  defaultValue: string;
+}) {
+  const id = useId();
+  const [value, setValue] = useState(defaultValue);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(0);
+  const root = useRef<HTMLDivElement>(null);
+  const selected = options.findIndex(([v]) => v === value);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('mousedown', close);
+    return () => document.removeEventListener('mousedown', close);
+  }, [open]);
+
+  function show() {
+    setActive(Math.max(selected, 0));
+    setOpen(true);
+  }
+
+  function choose(i: number) {
+    setValue(options[i][0]);
+    setOpen(false);
+  }
+
+  function onKeyDown(e: KeyboardEvent<HTMLButtonElement>) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!open) return show();
+      const d = e.key === 'ArrowDown' ? 1 : -1;
+      setActive((a) => (a + d + options.length) % options.length);
+    } else if (e.key === 'Home' || e.key === 'End') {
+      if (!open) return;
+      e.preventDefault();
+      setActive(e.key === 'Home' ? 0 : options.length - 1);
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (open) choose(active);
+      else show();
+    } else if (e.key === 'Escape' && open) {
+      e.preventDefault();
+      setOpen(false);
+    } else if (e.key === 'Tab') {
+      setOpen(false);
+    }
+  }
+
+  return (
+    <div className="space-y-2" ref={root}>
+      <span id={`${id}-label`} className="block text-sm font-semibold">
+        {label}
+      </span>
+      <input type="hidden" name={name} value={value} />
+      <div className="relative">
+        <button
+          type="button"
+          role="combobox"
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          aria-controls={`${id}-list`}
+          aria-labelledby={`${id}-label`}
+          aria-activedescendant={open ? `${id}-opt-${active}` : undefined}
+          onClick={() => (open ? setOpen(false) : show())}
+          onKeyDown={onKeyDown}
+          className={`${field} flex items-center justify-between gap-3 text-left`}
+        >
+          <span className="truncate">{options[selected]?.[1]}</span>
+          <ChevronDown
+            size={18}
+            className={`shrink-0 text-muted transition-transform ${open ? 'rotate-180' : ''}`}
+          />
+        </button>
+        {open && (
+          <ul
+            id={`${id}-list`}
+            role="listbox"
+            aria-labelledby={`${id}-label`}
+            className="absolute z-20 mt-2 w-full overflow-hidden rounded-2xl border border-line bg-bg p-1.5 shadow-lg"
+          >
+            {options.map(([v, l], i) => (
+              <li
+                key={v}
+                id={`${id}-opt-${i}`}
+                role="option"
+                aria-selected={v === value}
+                onMouseEnter={() => setActive(i)}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => choose(i)}
+                className={`flex cursor-pointer items-center justify-between rounded-xl px-3.5 py-2.5 text-[15px] ${
+                  i === active ? 'bg-accent/10 text-fg' : 'text-fg'
+                }`}
+              >
+                {l}
+                {v === value && <Check size={16} className="text-accent" />}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
   );
 }
 
