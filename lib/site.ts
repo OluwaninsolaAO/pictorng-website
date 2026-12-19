@@ -5,7 +5,7 @@ export const site = {
   domain: 'monolith.ng',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://monolith.ng',
   email: 'info@monolith.ng',
-  phone: '+234 810 020 1192',
+  phone: '+234 811 283 1710',
   address: 'Lagos, Nigeria',
   rcNumber: 'RC 9200427', // CAC registration number
   tagline: 'Software, cloud and security engineering.',
