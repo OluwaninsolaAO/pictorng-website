@@ -14,7 +14,7 @@ export type Project = {
   /** Grouping used by the filter chips on /projects. */
   kind: string;
   /** Key into the icon map in components/project-card.tsx. */
-  icon: 'users' | 'terminal' | 'gauge' | 'box' | 'radio';
+  icon: 'users' | 'terminal' | 'gauge' | 'box' | 'radio' | 'heart-pulse';
   /** Favicon/logo under /public. Falls back to the icon. */
   logo?: string;
   status: ProjectStatus;
@@ -95,6 +95,28 @@ export const projects: Project[] = [
     ],
     tags: ['Inventory', 'Point of sale', 'Offline-first'],
     featured: true,
+  },
+  {
+    slug: 'trellis-ehr',
+    name: 'Trellis EHR',
+    tagline: 'Electronic health records with structured support for clinical workflows and patient data.',
+    summary: [
+      'Trellis EHR gives clinics one place to keep patient records and run the clinical work around them, from registration through consultation to follow-up.',
+      'Clinical workflows and patient data are structured rather than free-form, so the information captured at the point of care stays consistent, searchable and ready to report on.',
+      'Trellis EHR is deployed on premise: it runs on the clinic\'s own servers, so patient data stays within the facility and under its control.',
+    ],
+    kind: 'Product',
+    icon: 'heart-pulse',
+    logo: '/projects/trellis-ehr.svg',
+    status: 'live',
+    features: [
+      'On-premise deployment on the clinic\'s own infrastructure',
+      'Structured patient records',
+      'Clinical workflows from registration to follow-up',
+      'Consistent, searchable clinical data',
+      'Built for reporting on what happens at the point of care',
+    ],
+    tags: ['Healthcare', 'EHR', 'On premise'],
   },
 ];
 

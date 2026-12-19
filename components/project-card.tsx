@@ -1,6 +1,15 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Box, Gauge, Radio, Terminal, Users, type LucideIcon } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Box,
+  Gauge,
+  HeartPulse,
+  Radio,
+  Terminal,
+  Users,
+  type LucideIcon,
+} from 'lucide-react';
 import { statusLabel, type Project } from '@/lib/projects';
 import { cn } from '@/lib/utils';
 
@@ -10,6 +19,7 @@ const icons: Record<Project['icon'], LucideIcon> = {
   gauge: Gauge,
   box: Box,
   radio: Radio,
+  'heart-pulse': HeartPulse,
 };
 
 export function ProjectMark({ project: p, size = 48 }: { project: Project; size?: number }) {

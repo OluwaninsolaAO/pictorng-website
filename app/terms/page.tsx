@@ -135,7 +135,7 @@ const sections: LegalSection[] = [
   {
     h: 'Contact us',
     body: [
-      `Questions about these terms: ${site.email}, ${site.phone}, or by post at ${site.address}.`,
+      `Questions about these terms: ${site.email}, ${site.phone}, or write to us in ${site.address}.`,
     ],
   },
 ];
