@@ -5,7 +5,7 @@ import { ArrowUpRight, Check } from 'lucide-react';
 import MeshBackground from '@/components/mesh';
 import ProjectCard, { ProjectMark, StatusPill } from '@/components/project-card';
 import { ButtonLink, Container, PageHero, SectionHead } from '@/components/ui';
-import { getProject, projects } from '@/lib/projects';
+import { getProject, projects, type ProjectDetail } from '@/lib/projects';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -87,6 +87,8 @@ export default async function ProjectPage({ params }: Props) {
         </Container>
       </section>
 
+      {p.detail && <Detail name={p.name} detail={p.detail} />}
+
       {others.length > 0 && (
         <section className="relative isolate py-20 sm:py-28">
           <MeshBackground opacity={0.4} />
@@ -112,5 +114,116 @@ export default async function ProjectPage({ params }: Props) {
         </Container>
       </section>
     </>
+  );
+}
+
+function Detail({ name, detail: d }: { name: string; detail: ProjectDetail }) {
+  return (
+    <section className="theme-light relative isolate bg-bg py-16 text-fg sm:py-24">
+      <MeshBackground opacity={0.4} />
+      <Container className="space-y-20">
+        {d.deployments && (
+          <div className="space-y-8">
+            <SectionHead eyebrow="Deployment" title="Cloud or on premise." />
+            <div className="grid gap-5 md:grid-cols-2">
+              {d.deployments.map((x) => (
+                <div key={x.name} className="rounded-2xl border border-line bg-raised p-7">
+                  <h3 className="text-xl font-semibold tracking-tight">{x.name}</h3>
+                  <p className="mt-3 leading-relaxed text-muted">{x.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {d.packages && (
+          <div className="space-y-8">
+            <SectionHead eyebrow="Packages" title={`Choose the right ${name} package.`} />
+            <div className="grid gap-5 lg:grid-cols-3">
+              {d.packages.map((pk) => (
+                <div
+                  key={pk.name}
+                  className="flex flex-col gap-6 rounded-2xl border border-line bg-raised p-7"
+                >
+                  <div className="space-y-2">
+                    <h3 className="text-2xl font-semibold tracking-[-0.03em]">{pk.name}</h3>
+                    <p className="text-sm leading-relaxed text-muted">{pk.audience}</p>
+                  </div>
+                  <dl className="space-y-4 text-sm">
+                    <div className="space-y-1 rounded-xl bg-fg/[0.04] p-4">
+                      <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+                        Cloud
+                      </dt>
+                      <dd className="text-xl font-semibold tracking-tight">{pk.cloud.price}</dd>
+                      <dd className="text-muted">One-time onboarding {pk.cloud.onboarding}</dd>
+                    </div>
+                    <div className="space-y-1 rounded-xl bg-fg/[0.04] p-4">
+                      <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+                        On-premise licence
+                      </dt>
+                      <dd className="text-xl font-semibold tracking-tight">{pk.onPremise.licence}</dd>
+                      <dd className="text-muted">Implementation {pk.onPremise.implementation}</dd>
+                      <dd className="text-muted">
+                        Maintenance {pk.onPremise.maintenance}/year from year two
+                      </dd>
+                    </div>
+                  </dl>
+                  <div>
+                    <p className="mb-3 text-sm font-semibold">{pk.intro}</p>
+                    <ul className="space-y-2.5 text-sm">
+                      {pk.includes.map((f) => (
+                        <li key={f} className="flex gap-3">
+                          <Check size={16} className="mt-0.5 shrink-0 text-accent" />
+                          <span>{f}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+            </div>
+            {d.packageNotes?.map((n) => (
+              <p key={n} className="text-sm text-muted">
+                {n}
+              </p>
+            ))}
+          </div>
+        )}
+
+        {d.implementation && (
+          <div className="grid gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+            <SectionHead eyebrow="Implementation" title="From installation to go-live." />
+            <div className="space-y-5">
+              <ul className="space-y-3">
+                {d.implementation.map((f) => (
+                  <li key={f} className="flex gap-3">
+                    <Check size={18} className="mt-0.5 shrink-0 text-accent" />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+              {d.implementationNote && (
+                <p className="text-sm text-muted">{d.implementationNote}</p>
+              )}
+            </div>
+          </div>
+        )}
+
+        {d.addons && (
+          <div className="space-y-8">
+            <SectionHead eyebrow="Add-ons" title="Optional services." />
+            <ul className="grid gap-x-10 gap-y-3 rounded-2xl border border-line bg-raised p-7 sm:grid-cols-2">
+              {d.addons.map((a) => (
+                <li key={a.name} className="flex gap-3">
+                  <Check size={18} className="mt-0.5 shrink-0 text-accent" />
+                  <span>{a.name}</span>
+                </li>
+              ))}
+            </ul>
+            {d.addonNote && <p className="text-sm text-muted">{d.addonNote}</p>}
+          </div>
+        )}
+      </Container>
+    </section>
   );
 }

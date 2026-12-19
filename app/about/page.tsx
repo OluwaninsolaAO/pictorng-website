@@ -20,7 +20,7 @@ const facts = [
   ['Principal activity', 'Information technology services'],
   ['Email', site.email],
   ...(site.phone ? [['Phone', site.phone]] : []),
-  ...(site.address ? [['Registered office', site.address]] : []),
+  ...(site.address ? [['Based in', site.address]] : []),
 ];
 
 const values = [

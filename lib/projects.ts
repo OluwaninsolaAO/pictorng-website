@@ -4,6 +4,27 @@
 
 export type ProjectStatus = 'live' | 'beta' | 'soon';
 
+export type ProjectPackage = {
+  name: string;
+  audience: string;
+  /** Lead line for what the package adds, e.g. "Everything in Specialist, plus:". */
+  intro: string;
+  includes: string[];
+  cloud: { price: string; onboarding: string };
+  onPremise: { licence: string; implementation: string; maintenance: string };
+};
+
+/** Optional extra sections on the detail page (deployment options, packages, add-ons). */
+export type ProjectDetail = {
+  deployments?: { name: string; text: string }[];
+  packages?: ProjectPackage[];
+  packageNotes?: string[];
+  addons?: { name: string }[];
+  addonNote?: string;
+  implementation?: string[];
+  implementationNote?: string;
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -24,6 +45,7 @@ export type Project = {
   tags: string[];
   /** Shown on the home page. */
   featured?: boolean;
+  detail?: ProjectDetail;
 };
 
 export const projects: Project[] = [
@@ -99,24 +121,127 @@ export const projects: Project[] = [
   {
     slug: 'trellis-ehr',
     name: 'Trellis EHR',
-    tagline: 'Electronic health records with structured support for clinical workflows and patient data.',
+    tagline: 'Hospital management and electronic health records, from registration to billing.',
     summary: [
-      'Trellis EHR gives clinics one place to keep patient records and run the clinical work around them, from registration through consultation to follow-up.',
-      'Clinical workflows and patient data are structured rather than free-form, so the information captured at the point of care stays consistent, searchable and ready to report on.',
-      'Trellis EHR is deployed on premise: it runs on the clinic\'s own servers, so patient data stays within the facility and under its control.',
+      'Trellis EHR gives hospitals one platform for patient information, clinical workflows and day-to-day operations: registration, consultation, diagnosis, prescriptions, laboratory investigations, pharmacy, admissions and billing.',
+      'It is designed for specialist and multi-specialty facilities, with structured clinical documentation, consistent patient records, operational visibility and better-informed decisions.',
+      'Hospitals choose how it is deployed: a managed cloud subscription, or a perpetual licence installed on the hospital\'s own infrastructure, so the facility operates within its own managed environment.',
     ],
     kind: 'Product',
     icon: 'heart-pulse',
     logo: '/projects/trellis-ehr.svg',
     status: 'live',
     features: [
-      'On-premise deployment on the clinic\'s own infrastructure',
-      'Structured patient records',
-      'Clinical workflows from registration to follow-up',
-      'Consistent, searchable clinical data',
-      'Built for reporting on what happens at the point of care',
+      'Cloud subscription or on-premise perpetual licence',
+      'Patient registration and electronic patient records',
+      'Consultation, diagnosis and prescriptions',
+      'Laboratory, pharmacy and inventory',
+      'Admissions, wards and billing',
+      'Staff accounts, roles and permissions',
     ],
-    tags: ['Healthcare', 'EHR', 'On premise'],
+    tags: ['Healthcare', 'EHR', 'Cloud', 'On premise'],
+    detail: {
+      deployments: [
+        {
+          name: 'Cloud deployment',
+          text: 'A managed subscription hosted in a cloud environment. The fee includes hosting, routine backups, standard software updates and technical support within the agreed scope.',
+        },
+        {
+          name: 'On-premise deployment',
+          text: 'A perpetual software licence installed on the hospital\'s own infrastructure. Annual maintenance covers agreed support, bug fixes, security patches and supported releases.',
+        },
+      ],
+      packages: [
+        {
+          name: 'Specialist',
+          audience: 'Specialist clinics, diagnostic centres and smaller specialist hospitals.',
+          intro: 'Includes:',
+          includes: [
+            'Patient registration and electronic patient records',
+            'Appointment and consultation management',
+            'Clinical notes, diagnoses and prescriptions',
+            'Laboratory and diagnostic workflows',
+            'Pharmacy and inventory management',
+            'Billing, payments and financial reporting',
+            'HMO and insurance workflows',
+            'Basic admissions management',
+            'Staff accounts, roles and permissions',
+            'Up to 40 staff accounts and one facility',
+          ],
+          cloud: { price: '₦150,000/month', onboarding: '₦250,000' },
+          onPremise: { licence: '₦4,500,000', implementation: '₦1,500,000', maintenance: '₦810,000' },
+        },
+        {
+          name: 'Multi-Specialty',
+          audience:
+            'Hospitals managing multiple departments, inpatient services and more extensive clinical operations.',
+          intro: 'Everything in Specialist, plus:',
+          includes: [
+            'Multiple specialty departments',
+            'Configurable clinical workflows',
+            'Advanced outpatient and inpatient management',
+            'Ward, bed and nursing management',
+            'Operating theatre and surgery workflows',
+            'Advanced laboratory and radiology workflows',
+            'Blood bank and transfusion management',
+            'Advanced pharmacy and procurement',
+            'Supplier management',
+            'HR, payroll and financial management',
+            'Up to 120 staff accounts and two facilities',
+          ],
+          cloud: { price: '₦300,000/month', onboarding: '₦500,000' },
+          onPremise: { licence: '₦9,000,000', implementation: '₦2,500,000', maintenance: '₦1,620,000' },
+        },
+        {
+          name: 'Advanced Enterprise',
+          audience:
+            'Larger healthcare institutions and hospital groups needing multi-facility administration, centralised reporting and integrations.',
+          intro: 'Everything in Multi-Specialty, plus:',
+          includes: [
+            'Multi-hospital and branch administration',
+            'Centralised patient identity and cross-facility records',
+            'Consolidated operational and financial reporting',
+            'Inter-facility referrals',
+            'Advanced workflow configuration',
+            'API access and external system integrations, subject to scope',
+            'Advanced audit and security controls',
+            'Dedicated account management',
+            'Up to 300 staff accounts and five facilities',
+          ],
+          cloud: { price: '₦550,000/month', onboarding: '₦1,000,000' },
+          onPremise: { licence: '₦18,000,000', implementation: '₦4,500,000', maintenance: '₦3,240,000' },
+        },
+      ],
+      packageNotes: [
+        'Prices are in Nigerian Naira and exclude applicable taxes. On-premise maintenance is payable annually from the second year.',
+        'Server hardware, networking equipment, internet connectivity and major infrastructure upgrades are not included in on-premise pricing.',
+      ],
+      addons: [
+        { name: 'Telemedicine / virtual consultations' },
+        { name: 'Patient mobile application' },
+        { name: 'Advanced business intelligence and analytics' },
+        { name: 'Additional facility' },
+        { name: 'Additional 25 staff accounts' },
+        { name: 'Historical patient record migration' },
+        { name: 'Laboratory equipment integration' },
+        { name: 'PACS / DICOM integration' },
+        { name: 'NHIA / HMO custom integration' },
+        { name: 'Additional on-site training' },
+      ],
+      addonNote:
+        'Add-ons are quoted on request. Third-party services such as SMS, WhatsApp messaging and payment gateway charges are billed separately at the provider\'s rates.',
+      implementation: [
+        'Infrastructure and deployment assessment',
+        'System installation and configuration',
+        'Database and environment setup',
+        'Initial data migration within the agreed scope',
+        'User account and access configuration',
+        'Staff onboarding and training',
+        'Go-live assistance',
+      ],
+      implementationNote:
+        'Additional data migration, custom integrations and specialised requirements may attract separate charges. Final scope is confirmed in a mutually agreed service and implementation agreement.',
+    },
   },
 ];
 
